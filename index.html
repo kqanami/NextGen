@@ -2,7 +2,7 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
       content="NextGen — команда разработчиков. Создаём сайты, веб-сервисы, ботов и автоматизацию под ключ."
@@ -56,8 +56,9 @@
       </nav>
 
       <a class="header-cta magnetic" href="#contact">
-        Обсудить проект
-        <span aria-hidden="true">↗</span>
+        <span class="cta-label cta-label-desktop">Обсудить проект</span>
+        <span class="cta-label cta-label-mobile">Написать</span>
+        <span class="cta-arrow" aria-hidden="true">↗</span>
       </a>
     </header>
 
@@ -389,6 +390,21 @@
       <p>Сайты · Сервисы · Боты · Автоматизация</p>
       <span>© <span data-year></span> NextGen</span>
     </footer>
+
+    <nav class="mobile-contact-dock" aria-label="Быстрая связь">
+      <a href="https://t.me/g4g4g4gg4" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram">
+        <span>TG</span>
+        <strong>Telegram</strong>
+      </a>
+      <a href="https://wa.me/79284424544" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp">
+        <span>WA</span>
+        <strong>WhatsApp</strong>
+      </a>
+      <button type="button" data-copy="+79284424544" data-copy-label="MAX" aria-label="Скопировать номер для MAX">
+        <span>MAX</span>
+        <strong>MAX</strong>
+      </button>
+    </nav>
 
     <div class="toast" role="status" aria-live="polite" data-toast>
       Номер для MAX скопирован

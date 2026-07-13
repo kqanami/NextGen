@@ -7,9 +7,6 @@ const updateHeader = () => {
   header?.classList.toggle("scrolled", window.scrollY > 24);
 };
 
-updateHeader();
-window.addEventListener("scroll", updateHeader, { passive: true });
-
 const updateProgress = () => {
   if (!progress) return;
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -17,9 +14,23 @@ const updateProgress = () => {
   progress.style.transform = `scaleX(${ratio})`;
 };
 
-updateProgress();
-window.addEventListener("scroll", updateProgress, { passive: true });
-window.addEventListener("resize", updateProgress);
+const updatePageChrome = () => {
+  updateHeader();
+  updateProgress();
+};
+
+let scrollFrame = 0;
+const schedulePageChrome = () => {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    updatePageChrome();
+    scrollFrame = 0;
+  });
+};
+
+updatePageChrome();
+window.addEventListener("scroll", schedulePageChrome, { passive: true });
+window.addEventListener("resize", schedulePageChrome);
 
 if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
   window.addEventListener("pointermove", (event) => {
